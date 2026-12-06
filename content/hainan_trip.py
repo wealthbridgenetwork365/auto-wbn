@@ -55,12 +55,17 @@ dict(id="57-hainan-trip", pillar="Traveling to China", title="Free 3-day Hainan 
       + plane(690, 215, 0.72), vh=350),
  dict(head="What's *included*", hd=88, vh=900, ah=960,
       scene=grid([
-          (lambda x, y: bed(x, y, 1.0), "3 nights free", ["Your stay", "is covered"]),
+          (lambda x, y: bed(x, y, 1.0), "3 nights free", ["Hotel near", "the beach"]),
           (lambda x, y: noodles(x, y, 0.8), "Food included", ["Meals during", "your trip"]),
           (lambda x, y: plane(x, y - 50, 0.8), "Airport pick-up", ["We meet you", "when you land"]),
           (lambda x, y: medcross(x, y, 1.0), "Medical tourism", ["See Hainan's", "health & wellness hub"]),
       ]),
       src="Full details and how to apply go live on our website Dec 20."),
+ dict(hook="The hospital\nis *looking*\nfor you.", hs=120,
+      kick="Seeking *travel influencers* and *health & wellness influencers*.",
+      scene=ground(40, 860, 500) + tower(160, 500, 0.62) + medcross(160, 175, 0.55)
+      + figure(430, 500, 0.85, "up", "grin") + camera(430, 175, 0.6)
+      + figure(700, 500, 0.85, "up", "grin") + dumbbell(700, 175, 0.6), vh=520),
  dict(hook="Live\n*Dec 20.*", hs=170,
       kick="We post this trip on our website December 20. *Join our network now* so you're first in line. Link in bio.",
       scene=ground(60, 840, 500) + figure(230, 500, 1.05, "point", "grin") + phone(600, 500, 1.25, "JOIN"), vh=520),
