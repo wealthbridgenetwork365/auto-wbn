@@ -67,7 +67,7 @@ dict(id="57-hainan-trip", pillar="Traveling to China", title="Free 3-day Hainan 
       + figure(430, 500, 0.85, "up", "grin") + camera(430, 175, 0.6)
       + figure(700, 500, 0.85, "up", "grin") + dumbbell(700, 175, 0.6), vh=520),
  dict(hook="Live\n*Dec 20.*", hs=170,
-      kick="We post this trip on our website December 20. *Join our network now* so you're first in line. Link in bio.",
-      scene=ground(60, 840, 500) + figure(230, 500, 1.05, "point", "grin") + phone(600, 500, 1.25, "JOIN"), vh=520),
+      kick="We post this trip on our website December 20. *Apply as a creator* and *create your account* now to be first in line. Link in bio.",
+      scene=ground(60, 840, 500) + figure(230, 500, 1.05, "point", "grin") + phone(600, 500, 1.25) + _t(600, 372, "APPLY", 32, 800), vh=520),
 ]),
 ]
