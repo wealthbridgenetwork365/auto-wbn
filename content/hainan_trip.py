@@ -58,7 +58,7 @@ dict(id="57-hainan-trip", pillar="Traveling to China", title="Free 3-day Hainan 
           (lambda x, y: bed(x, y, 1.0), "3 nights free", ["Hotel near", "the beach"]),
           (lambda x, y: noodles(x, y, 0.8), "Food included", ["Meals during", "your trip"]),
           (lambda x, y: plane(x, y - 50, 0.8), "Airport pick-up", ["We meet you", "when you land"]),
-          (lambda x, y: medcross(x, y, 1.0), "Medical tourism", ["See Hainan's", "health & wellness hub"]),
+          (lambda x, y: medcross(x, y, 1.0), "Free check-up", ["A health check-up", "at the hospital"]),
       ]),
       src="Full details and how to apply go live on our website Dec 20."),
  dict(hook="The hospital\nis *looking*\nfor you.", hs=120,
