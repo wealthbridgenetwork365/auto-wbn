@@ -47,7 +47,7 @@ def sun(x, y, s=1.0):
 
 POSTS = [
 dict(id="57-hainan-trip", pillar="Traveling to China", title="Free 3-day Hainan medical tourism trip",
- caption="Building Bridges | Creating Access",
+ caption="Building Bridges | Creating Access 🌴",
  slides=[
  dict(hook="A *free*\n3\u2011day trip\nto Hainan.", hs=128, swipe=True,
       kick="Explore one of the *biggest hubs for medical tourism*. 3 nights on us.",
