@@ -37,7 +37,7 @@ dict(id="58-creator-opps", pillar="Brand deals", title="What being a creator unl
       ]),
       src="Terms depend on audience, niche and usage rights. No deal is guaranteed."),
  dict(hook="Creators:\nlet's get you\n*paid.*", hs=124,
-      kick="We connect *UGC creators, vloggers and athletes* with brands in China. *DM us your media kit* or tap the link in bio.",
-      scene=ground(60, 840, 500) + figure(230, 500, 1.05, "point", "grin") + phone(600, 500, 1.25, "DM US"), vh=520),
+      kick="We connect *UGC creators, vloggers and athletes* with brands in China. *Apply* through the link in bio.",
+      scene=ground(60, 840, 500) + figure(230, 500, 1.05, "point", "grin") + phone(600, 500, 1.25, "APPLY"), vh=520),
 ]),
 ]
