@@ -28,3 +28,4 @@
 | 2026-11-27 | Fri 2026-11-27 09:58 (posted on user request) | Membership | Carousel | Join our network (Free, Silver, Gold) | 18115934951235237 |
 | 2026-11-28 | Sat 2026-11-28 11:23 (posted on user request) | Opportunities | Carousel | 4 ways to benefit from China | 18453780082126087 |
 | 2026-12-05 | Sat 2026-12-05 20:43 (posted on user request) | Traveling to China | Carousel | Free 3-day Hainan medical tourism trip | 18137227069662527 |
+| 2026-12-08 | Tue 2026-12-08 13:10 (posted on user request) | Brand deals | Carousel | What being a creator unlocks (6 opportunities) | 18081435158781322 |

@@ -881,7 +881,7 @@
    "note": "Posted on user request"
   },
   {
-   "slot_et": null,
+   "slot_et": "2026-12-08T13:10",
    "id": "58-creator-opps",
    "title": "What being a creator unlocks",
    "pillar": "Brand deals",
@@ -892,8 +892,10 @@
     "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/58-creator-opps/slide-02.jpg",
     "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/58-creator-opps/slide-03.jpg"
    ],
-   "status": "draft",
-   "note": "Awaiting user approval; post on request"
+   "status": "posted",
+   "note": "Posted on user request",
+   "media_id": "18081435158781322",
+   "posted_at": "2026-12-08T13:10"
   }
  ]
 }
