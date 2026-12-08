@@ -1,4 +1,4 @@
-# "What being a creator unlocks" - 4-slide doodle carousel, slide 3 split into 4 sections (2x2 grid).
+# "What being a creator unlocks" - 4-slide doodle carousel, slide 3 split into 6 sections (2 cols x 3 rows).
 # Render: python3 scripts/render_doodle.py content/creator_opps.py $PWD/posts/
 # Stats: Influencer Marketing Hub (Mar 3, 2026; Benchmark Report May 4, 2026) - see drafts/content-creation-sources.md
 import sys
@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from doodle import *  # noqa
 from doodle import _t, INK
-from five_ways import grid
+from five_ways import grid6
 
 MINT = "#2FE08A"
 
@@ -23,7 +23,7 @@ dict(id="58-creator-opps", pillar="Brand deals", title="What being a creator unl
  caption="Building Bridges | Creating Access",
  slides=[
  dict(hook="Being a\n*creator*\nopens doors.", hs=136, swipe=True,
-      kick="4 opportunities that come with *making content.*",
+      kick="6 opportunities that come with *making content.*",
       scene=ground(40, 860, 330) + figure(300, 330, 0.85, "point", "grin") + camera(110, 330, 0.6)
       + door(640, 330, 0.62, open_=True), vh=350),
  dict(head="Brands are spending *more* on creators", hd=80, vh=760, ah=820,
@@ -32,12 +32,14 @@ dict(id="58-creator-opps", pillar="Brand deals", title="What being a creator unl
       + ground(60, 840, 700) + figure(170, 700, 0.8, "up", "grin") + phone(400, 700, 0.75, "POST")
       + arrow(480, 560, 620, 560, -50) + moneybag(740, 700, 1.0),
       src="Sources: Influencer Marketing Hub, Mar 3, 2026 and Benchmark Report, May 4, 2026"),
- dict(head="4 *opportunities* for creators", hd=88, vh=900, ah=960,
-      scene=grid([
-          (lambda x, y: plane(x, y - 50, 0.8), "Hosted trips", ["Free stays & travel", "for your content"]),
-          (lambda x, y: moneybag(x, y, 0.85), "Paid brand deals", ["A flat fee per", "video or post"]),
-          (lambda x, y: tag(x, y - 20, 1.1, "%"), "Affiliate income", ["Commission on sales", "via your code or link"]),
-          (lambda x, y: trophy(x, y, 0.8), "Ambassador roles", ["Longer deals with", "one brand over months"]),
+ dict(head="6 *opportunities* for creators", hd=80, vh=1050, ah=1000,
+      scene=grid6([
+          (lambda x, y: plane(x, y - 40, 0.62), "Hosted trips", ["Free stays & travel", "for your content"]),
+          (lambda x, y: moneybag(x, y, 0.62), "Paid brand deals", ["A flat fee per", "video or post"]),
+          (lambda x, y: tag(x, y - 10, 0.8, "%"), "Affiliate income", ["Commission on sales", "via your code or link"]),
+          (lambda x, y: trophy(x, y - 5, 0.55), "Ambassador roles", ["Longer deals with", "one brand over months"]),
+          (lambda x, y: camera(x, y - 20, 0.75), "UGC for brands", ["Videos brands use", "in their own ads"]),
+          (lambda x, y: board(x, y - 8, 0.4, "VIP"), "Events & launches", ["Invites to openings", "and product launches"]),
       ]),
       src="Terms depend on audience, niche and usage rights. No deal is guaranteed."),
  dict(hook="Creators:\nlet's get you\n*paid.*", hs=124,

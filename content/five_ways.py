@@ -77,3 +77,17 @@ dict(id="48-five-ways", pillar="Opportunities", title="4 ways to benefit from Ch
       scene=ground(60, 840, 560) + figure(230, 560, 1.15, "point", "grin") + phone(600, 560, 1.4, "JOIN"), vh=580),
 ]),
 ]
+
+
+def grid6(cells):
+    """cells: 6 x (icon_fn(cx, base_y), title, [lines]) laid out 2 columns x 3 rows in a 900 x 1050 box.
+    Use with vh=1050 on the slide."""
+    b = _p("M450,20 L450,1030", 7, color="#BBBBBB")
+    b += _p("M20,350 L880,350", 7, color="#BBBBBB") + _p("M20,700 L880,700", 7, color="#BBBBBB")
+    for k, (icon, title, lines) in enumerate(cells):
+        cx, y0 = (225, 675)[k % 2], 350 * (k // 2)
+        b += icon(cx, y0 + 165)
+        b += _t(cx, y0 + 222, title, 44, 800, G)
+        for j, ln in enumerate(lines):
+            b += _t(cx, y0 + 272 + 42 * j, ln, 34, 600)
+    return b
