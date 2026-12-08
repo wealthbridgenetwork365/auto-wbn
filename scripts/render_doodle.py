@@ -40,6 +40,10 @@ ol{{list-style:none;padding:0;margin:0 0 10px}}
 .foot{{height:132px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}}
 .brand{{font-size:30px;font-weight:500;letter-spacing:.34em}}
 .badge{{position:absolute;right:0;top:20px;width:92px;height:92px}}
+.s.mint{{background:#2FE08A}}
+.mint .hook em{{background:#111;color:#2FE08A;padding:0 14px}}
+.mint .kick{{color:#111}}
+.mint .kick em{{color:#111;font-weight:800;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:6px}}
 """
 
 LOGO = Path(__file__).resolve().parent.parent / "assets" / "logo.png"
@@ -100,7 +104,7 @@ def slide_html(sl):
         style += f"--hs:{sl['hs']}px;"
     swipe = '<div class="swipe">SWIPE &rarr;</div>' if sl.get("swipe") else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div class="s" style="{style};position:relative"><div class="main">{out}<div class="art">{art}</div></div>'
+            f'<div class="s {sl.get("theme", "")}" style="{style};position:relative"><div class="main">{out}<div class="art">{art}</div></div>'
             f'<div class="src">{md(sl.get("src", ""))}</div>'
             f'<div class="foot"><div class="brand">WEALTH BRIDGE NETWORK</div>{badge()}</div>{swipe}</div></body></html>')
 
