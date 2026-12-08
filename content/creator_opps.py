@@ -1,4 +1,4 @@
-# "What being a creator unlocks" - 4-slide doodle carousel, slide 3 split into 6 sections (2 cols x 3 rows).
+# "What being a creator unlocks" - 3-slide doodle carousel, slide 2 split into 6 sections (2 cols x 3 rows).
 # Render: python3 scripts/render_doodle.py content/creator_opps.py $PWD/posts/
 # Stats: Influencer Marketing Hub (Mar 3, 2026; Benchmark Report May 4, 2026) - see drafts/content-creation-sources.md
 import sys
@@ -26,12 +26,6 @@ dict(id="58-creator-opps", pillar="Brand deals", title="What being a creator unl
       kick="6 opportunities that come with *making content.*",
       scene=ground(40, 860, 330) + figure(300, 330, 0.85, "point", "grin") + camera(110, 330, 0.6)
       + door(640, 330, 0.62, open_=True), vh=350),
- dict(head="Brands are spending *more* on creators", hd=80, vh=760, ah=820,
-      scene=stat(210, 170, "$32.55B", "Influencer marketing", "global market, 2025")
-      + stat(690, 170, "87.5%", "of brands", "plan to raise budgets")
-      + ground(60, 840, 700) + figure(170, 700, 0.8, "up", "grin") + phone(400, 700, 0.75, "POST")
-      + arrow(480, 560, 620, 560, -50) + moneybag(740, 700, 1.0),
-      src="Sources: Influencer Marketing Hub, Mar 3, 2026 and Benchmark Report, May 4, 2026"),
  dict(head="6 *opportunities* for creators", hd=80, vh=1050, ah=1000,
       scene=grid6([
           (lambda x, y: plane(x, y - 40, 0.62), "Hosted trips", ["Free stays & travel", "for your content"]),
