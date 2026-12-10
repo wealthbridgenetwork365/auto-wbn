@@ -58,6 +58,7 @@ ol{{list-style:none;padding:0;margin:0 0 10px}}
 .photo .hook em{{background:#2FE08A;color:#111;text-shadow:none;padding:0 14px}}
 .photo .kick{{color:#fff;margin-top:auto;margin-bottom:24px;align-self:flex-start;background:rgba(0,0,0,.6);padding:16px 24px;border-radius:16px}}
 .photo .kick em{{color:#2FE08A}}
+.redkick .kick em{{color:#fff;background:#E5322D;padding:2px 12px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 .photo .brand,.photo .swipe{{color:#fff}}
 .photo .src{{color:#ddd}}
 """
@@ -129,7 +130,7 @@ def slide_html(sl):
         sl.setdefault("theme", "photo")
     swipe = '<div class="swipe">SWIPE &rarr;</div>' if sl.get("swipe") else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div class="s {sl.get("theme", "")}" style="{style};position:relative"><div class="main">{out}<div class="art">{art}</div></div>'
+            f'<div class="s {sl.get("theme", "")} {sl.get("cls", "")}" style="{style};position:relative"><div class="main">{out}<div class="art">{art}</div></div>'
             f'<div class="src">{md(sl.get("src", ""))}</div>'
             f'<div class="foot"><div class="brand">WEALTH BRIDGE NETWORK</div>{badge()}</div>{swipe}</div></body></html>')
 

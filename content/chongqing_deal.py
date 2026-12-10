@@ -57,7 +57,7 @@ dict(id="59-chongqing-ugc", pillar="Brand deals", title="Chongqing UGC brand dea
  caption="Building Bridges | Creating Access",
  slides=[
  dict(hook="2 *free*\nnights in\nChongqing.", hs=136, swipe=True, photo=PHOTO,
-      kick="A *UGC brand deal* for *10 creators.*", vh=10),
+      kick="A *UGC brand deal for 10 creators.*", cls="redkick", vh=10),
  dict(head="The *deal*", hd=88, vh=880, ah=960,
       scene=checklist([
           (lambda x, y: bed(x, y - 20, 0.62), "2 nights free", "Your stay, covered"),
