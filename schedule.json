@@ -896,6 +896,22 @@
    "note": "Posted on user request",
    "media_id": "18081435158781322",
    "posted_at": "2026-12-08T13:10"
+  },
+  {
+   "slot_et": null,
+   "id": "59-chongqing-ugc",
+   "title": "Chongqing UGC brand deal: 10 creators",
+   "pillar": "Brand deals",
+   "series": "ad-hoc",
+   "caption": "Building Bridges | Creating Access",
+   "image_urls": [
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/59-chongqing-ugc/slide-01.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/59-chongqing-ugc/slide-02.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/59-chongqing-ugc/slide-03.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/59-chongqing-ugc/slide-04.jpg"
+   ],
+   "status": "draft",
+   "note": "Awaiting user approval"
   }
  ]
 }

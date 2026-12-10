@@ -44,6 +44,16 @@ ol{{list-style:none;padding:0;margin:0 0 10px}}
 .mint .hook em{{background:#111;color:#2FE08A;padding:0 14px}}
 .mint .kick{{color:#111}}
 .mint .kick em{{color:#111;font-weight:800;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:6px}}
+.s.photo{{background-color:#0b1220;background-size:cover;background-position:center 30%;color:#fff}}
+.s.photo::before{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.78) 100%)}}
+.s.photo>*:not(.swipe){{position:relative}}
+.photo .main{{justify-content:space-between;padding-top:10px}}
+.photo .hook{{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5)}}
+.photo .hook em{{background:#2FE08A;color:#111;text-shadow:none;padding:0 14px}}
+.photo .kick{{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7);margin-bottom:24px}}
+.photo .kick em{{color:#2FE08A}}
+.photo .brand,.photo .swipe{{color:#fff}}
+.photo .src{{color:#ddd}}
 """
 
 LOGO = Path(__file__).resolve().parent.parent / "assets" / "logo.png"
@@ -102,6 +112,11 @@ def slide_html(sl):
         style += f"--hd:{sl['hd']}px;"
     if sl.get("hs"):
         style += f"--hs:{sl['hs']}px;"
+    if sl.get("photo"):
+        import base64
+        b64 = base64.b64encode(Path(sl["photo"]).read_bytes()).decode()
+        style += f"background-image:url('data:image/jpeg;base64,{b64}');"
+        sl.setdefault("theme", "photo")
     swipe = '<div class="swipe">SWIPE &rarr;</div>' if sl.get("swipe") else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<div class="s {sl.get("theme", "")}" style="{style};position:relative"><div class="main">{out}<div class="art">{art}</div></div>'
