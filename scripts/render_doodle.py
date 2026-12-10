@@ -7,6 +7,8 @@ Each slide dict may have:
   text  list of paragraphs; *word* = accent colour
   items numbered list
   scene SVG string drawn in a 900 x vh box (default vh=560), bottom-aligned
+  raw   SVG drawn on top of the scene without the hand-drawn wobble (e.g. photos)
+  photo full-bleed background photo (path)
   src   small source line
 """
 import html, importlib.util, re, sys
@@ -100,7 +102,7 @@ def slide_html(sl):
     art = ""
     if sl.get("scene"):
         art = (f'<svg viewBox="0 0 900 {vh}" preserveAspectRatio="xMidYMax meet">{FILTER}'
-               f'<g filter="url(#wob)">{sl["scene"]}</g></svg>')
+               f'<g filter="url(#wob)">{sl["scene"]}</g>{sl.get("raw", "")}</svg>')
     style = ""
     if sl.get("fs"):
         style += f"--fs:{sl['fs']}px;"

@@ -10,6 +10,7 @@ from doodle import _p, _c, _t, INK
 from five_ways import grid
 
 MINT = "#2FE08A"
+FOOD = Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-food.jpg"
 PHOTO = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-night.jpg")
 
 
@@ -20,6 +21,17 @@ def bed(x, y, s=1.0):
     return (_p(f"M{l},{y} L{l},{y-h*2.2} M{l+w},{y} L{l+w},{y-h*1.4}", 9)
             + _p(f"M{l},{y-h*0.6} L{l+w},{y-h*0.6} L{l+w},{y-h*1.4} L{l},{y-h*1.4} Z", 8, fill="#fff")
             + _p(f"M{l+14*s},{y-h*1.4} Q{l+14*s},{y-h*2.1} {l+70*s},{y-h*2.0} Q{l+80*s},{y-h*1.4} {l+14*s},{y-h*1.4} Z", 7, fill=MINT))
+
+
+def photo_box(x, y, w, h, path, r=22):
+    """Photo in a rounded frame with an ink outline. (x, y) = bottom-centre. Unwobbled: pass via slide 'raw'."""
+    import base64
+    b64 = base64.b64encode(Path(path).read_bytes()).decode()
+    l, t = x - w / 2, y - h
+    return (f'<defs><clipPath id="pb{int(x)}{int(y)}"><rect x="{l}" y="{t}" width="{w}" height="{h}" rx="{r}"/></clipPath></defs>'
+            f'<image href="data:image/jpeg;base64,{b64}" x="{l}" y="{t}" width="{w}" height="{h}" '
+            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#pb{int(x)}{int(y)})"/>'
+            f'<rect x="{l}" y="{t}" width="{w}" height="{h}" rx="{r}" fill="none" stroke="{INK}" stroke-width="8"/>')
 
 
 def reel(x, y, s=1.0):
@@ -41,10 +53,11 @@ dict(id="59-chongqing-ugc", pillar="Brand deals", title="Chongqing UGC brand dea
  dict(head="The *deal*", hd=88, vh=900, ah=960,
       scene=grid([
           (lambda x, y: bed(x, y, 1.0), "2 nights free", ["Your stay in", "Chongqing, covered"]),
-          (lambda x, y: noodles(x, y, 0.8), "Meals included", ["Breakfast and", "dinner every day"]),
+          (lambda x, y: "", "Meals included", ["Breakfast and", "dinner every day"]),
           (lambda x, y: skyline(x, y, 0.42) + pin(x + 95, y - 150, 0.45, fill=MINT), "Free city tour", ["See Chongqing", "with a guide"]),
           (lambda x, y: reel(x, y, 1.0), "Your part", ["Create 4 videos,", "1 minute each"]),
-      ])),
+      ]),
+      raw=photo_box(675, 200, 330, 205, FOOD)),
  dict(hook="We need\n*10*\n*creators.*", hs=150,
       kick="*UGC creators* who can film, edit and tell a city's story.",
       scene=ground(40, 860, 330) + crowd(450, 330, 1.3, n=5, mood="flat") + camera(450, 150, 0.55), vh=350),
