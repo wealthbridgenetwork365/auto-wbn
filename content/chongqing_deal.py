@@ -1,6 +1,6 @@
-# Chongqing UGC brand deal - 5-slide carousel: photo hook, 2x2 deal grid, chef photo (meals), 10 creators wanted, apply CTA.
+# Chongqing UGC brand deal - 6-slide carousel: photo hook, 2x2 deal grid, chef photo (meals), monorail photo (tour), 10 creators wanted, apply CTA.
 # Render: python3 scripts/render_doodle.py content/chongqing_deal.py $PWD/posts/
-# Photos: supplied by the user (assets/photos/chongqing-night.jpg, chongqing-chef.jpg).
+# Photos: supplied by the user (assets/photos/chongqing-night.jpg, chongqing-chef.jpg, chongqing-monorail.jpg).
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -10,6 +10,7 @@ from doodle import _p, _c, _t, INK
 from five_ways import grid
 
 MINT = "#2FE08A"
+TRAIN = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-monorail.jpg")
 CHEF = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-chef.jpg")
 PHOTO = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-night.jpg")
 
@@ -48,6 +49,8 @@ dict(id="59-chongqing-ugc", pillar="Brand deals", title="Chongqing UGC brand dea
       ])),
  dict(hook="Breakfast\n& dinner,\n*on us.*", hs=136, photo=CHEF, pos="center 62%",
       kick="Eat your way through *Chongqing*, the home of *hotpot.*", vh=10),
+ dict(hook="A *free*\ncity tour.", hs=136, photo=TRAIN, pos="center",
+      kick="See the city where *trains run through buildings.*", vh=10),
  dict(hook="We need\n*10*\n*creators.*", hs=150,
       kick="*UGC creators* who can film, edit and tell a city's story.",
       scene=ground(40, 860, 330) + crowd(450, 330, 1.3, n=5, mood="flat") + camera(450, 150, 0.55), vh=350),

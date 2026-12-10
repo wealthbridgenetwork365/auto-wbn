@@ -49,10 +49,10 @@ ol{{list-style:none;padding:0;margin:0 0 10px}}
 .s.photo{{background-color:#0b1220;background-size:cover;background-position:center 30%;color:#fff}}
 .s.photo::before{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.78) 100%)}}
 .s.photo>*:not(.swipe){{position:relative}}
-.photo .main{{justify-content:space-between;padding-top:10px}}
+.photo .main{{justify-content:flex-start;padding-top:10px}}
 .photo .hook{{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5)}}
 .photo .hook em{{background:#2FE08A;color:#111;text-shadow:none;padding:0 14px}}
-.photo .kick{{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7);margin-bottom:24px}}
+.photo .kick{{color:#fff;margin-top:auto;margin-bottom:24px;align-self:flex-start;background:rgba(0,0,0,.6);padding:16px 24px;border-radius:16px}}
 .photo .kick em{{color:#2FE08A}}
 .photo .brand,.photo .swipe{{color:#fff}}
 .photo .src{{color:#ddd}}
