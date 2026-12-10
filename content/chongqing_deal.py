@@ -1,4 +1,5 @@
-# Chongqing UGC brand deal - 6-slide carousel: photo hook, 2x2 deal grid, chef photo (meals), monorail photo (tour), 10 creators wanted, apply CTA.
+# Chongqing UGC brand deal - 8-slide carousel: photo hook, deal checklist (empty boxes), then 1/4-4/4 check-off slides
+# (stay, meals photo, tour photo, videos), 10 creators wanted, apply CTA.
 # Render: python3 scripts/render_doodle.py content/chongqing_deal.py $PWD/posts/
 # Photos: supplied by the user (assets/photos/chongqing-night.jpg, chongqing-chef.jpg, chongqing-monorail.jpg).
 import sys
@@ -8,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from doodle import *  # noqa
 from doodle import _p, _c, _t, INK
 from five_ways import grid
+G = "#139A52"
 
 MINT = "#2FE08A"
 TRAIN = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-monorail.jpg")
@@ -34,23 +36,44 @@ def reel(x, y, s=1.0):
     return b
 
 
+def checklist(rows):
+    """rows: 4 x (icon_fn(cx, base_y), title, subline). Empty tick boxes on the left, icon on the right. vh=880."""
+    b = ""
+    for k, (icon, title, sub) in enumerate(rows):
+        y0 = k * 220
+        if k:
+            b += _p(f"M20,{y0} L880,{y0}", 6, color="#CCCCCC")
+        b += _p(f"M30,{y0+55} L140,{y0+55} L140,{y0+165} L30,{y0+165} Z", 10, fill="#fff")
+        b += _t(190, y0 + 102, title, 56, 800, G, anchor="start")
+        b += _t(190, y0 + 158, sub, 38, 600, anchor="start")
+        b += icon(790, y0 + 185)
+    return b
+
+
 POSTS = [
 dict(id="59-chongqing-ugc", pillar="Brand deals", title="Chongqing UGC brand deal: 10 creators",
  caption="Building Bridges | Creating Access",
  slides=[
  dict(hook="2 *free*\nnights in\nChongqing.", hs=136, swipe=True, photo=PHOTO,
       kick="A *UGC brand deal* for *10 creators.*", vh=10),
- dict(head="The *deal*", hd=88, vh=900, ah=960,
-      scene=grid([
-          (lambda x, y: bed(x, y, 1.0), "2 nights free", ["Your stay in", "Chongqing, covered"]),
-          (lambda x, y: noodles(x, y, 0.8), "Meals included", ["Breakfast and", "dinner every day"]),
-          (lambda x, y: skyline(x, y, 0.42) + pin(x + 95, y - 150, 0.45, fill=MINT), "Free city tour", ["See Chongqing", "with a guide"]),
-          (lambda x, y: reel(x, y, 1.0), "Your part", ["Create 4 videos,", "1 minute each"]),
+ dict(head="The *deal*", hd=88, vh=880, ah=960,
+      scene=checklist([
+          (lambda x, y: bed(x, y - 20, 0.62), "2 nights free", "Your stay, covered"),
+          (lambda x, y: noodles(x, y - 10, 0.55), "Meals included", "Breakfast & dinner"),
+          (lambda x, y: skyline(x, y - 10, 0.36) + pin(x + 80, y - 120, 0.36, fill=MINT), "Free city tour", "See Chongqing"),
+          (lambda x, y: reel(x, y - 5, 0.68), "Your part", "4 videos, 1 min each"),
       ])),
- dict(hook="Breakfast\n& dinner,\n*on us.*", hs=136, photo=CHEF, pos="center 62%",
+ dict(step="1/4", hook="2 nights,\n*covered.*", hs=136,
+      kick="Your stay in *Chongqing* is on us.",
+      scene=ground(40, 860, 420) + bed(300, 420, 1.6) + figure(660, 420, 1.0, "up", "grin"), vh=440),
+ dict(step="2/4", hook="Breakfast\n& dinner,\n*on us.*", hs=136, photo=CHEF, pos="center 62%",
       kick="Eat your way through *Chongqing*, the home of *hotpot.*", vh=10),
- dict(hook="A *free*\ncity tour.", hs=136, photo=TRAIN, pos="center",
+ dict(step="3/4", hook="A *free*\ncity tour.", hs=136, photo=TRAIN, pos="center",
       kick="See the city where *trains run through buildings.*", vh=10),
+ dict(step="4/4", hook="Your part:\n*4 videos.*", hs=136,
+      kick="*1 minute each*, filmed during your stay.",
+      scene=ground(40, 860, 420) + figure(170, 420, 1.0, "point", "grin")
+      + reel(420, 420, 0.72) + reel(550, 420, 0.72) + reel(680, 420, 0.72) + reel(810, 420, 0.72), vh=440),
  dict(hook="We need\n*10*\n*creators.*", hs=150,
       kick="*UGC creators* who can film, edit and tell a city's story.",
       scene=ground(40, 860, 330) + crowd(450, 330, 1.3, n=5, mood="flat") + camera(450, 150, 0.55), vh=350),

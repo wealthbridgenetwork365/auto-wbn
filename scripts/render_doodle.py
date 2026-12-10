@@ -7,6 +7,7 @@ Each slide dict may have:
   text  list of paragraphs; *word* = accent colour
   items numbered list
   scene SVG string drawn in a 900 x vh box (default vh=560), bottom-aligned
+  step  check-off badge label, e.g. '1/4' (ticked box + label)
   raw   SVG drawn on top of the scene without the hand-drawn wobble (e.g. photos)
   photo full-bleed background photo (path)
   src   small source line
@@ -46,6 +47,9 @@ ol{{list-style:none;padding:0;margin:0 0 10px}}
 .mint .hook em{{background:#111;color:#2FE08A;padding:0 14px}}
 .mint .kick{{color:#111}}
 .mint .kick em{{color:#111;font-weight:800;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:6px}}
+.step{{display:flex;align-items:center;gap:20px;font-family:'Inter Display','Inter',sans-serif;font-weight:900;font-size:48px;letter-spacing:.04em;margin-bottom:30px;color:#111}}
+.step .bx{{width:72px;height:72px;border:7px solid #111;border-radius:14px;background:#2FE08A;display:flex;align-items:center;justify-content:center}}
+.photo .step{{color:#fff}}
 .s.photo{{background-color:#0b1220;background-size:cover;background-position:center 30%;color:#fff}}
 .s.photo::before{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.78) 100%)}}
 .s.photo>*:not(.swipe){{position:relative}}
@@ -87,6 +91,10 @@ def slide_html(sl):
     out = ""
     if sl.get("tag"):
         out += f'<div class="tag">{md(sl["tag"])}</div>'
+    if sl.get("step"):
+        out += ('<div class="step"><span class="bx"><svg viewBox="0 0 60 60" width="50" height="50">'
+                '<path d="M10,32 L25,46 L50,14" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'</svg></span>{html.escape(sl["step"])}</div>')
     if sl.get("hook"):
         out += f'<div class="hook">{md(sl["hook"])}</div>'
     if sl.get("kick"):
