@@ -8,6 +8,7 @@ Each slide dict may have:
   items numbered list
   scene SVG string drawn in a 900 x vh box (default vh=560), bottom-aligned
   step  check-off badge label, e.g. '1/4' (ticked box + label)
+  after line of kick-style text below the scene
   raw   SVG drawn on top of the scene without the hand-drawn wobble (e.g. photos)
   photo full-bleed background photo (path)
   src   small source line
@@ -50,6 +51,7 @@ ol{{list-style:none;padding:0;margin:0 0 10px}}
 .step{{display:flex;align-items:center;gap:20px;font-family:'Inter Display','Inter',sans-serif;font-weight:900;font-size:48px;letter-spacing:.04em;margin-bottom:30px;color:#111}}
 .step .bx{{width:72px;height:72px;border:7px solid #111;border-radius:14px;background:#2FE08A;display:flex;align-items:center;justify-content:center}}
 .photo .step{{color:#fff}}
+.kick.after{{margin-top:34px;text-align:center;font-weight:700;color:#111}}
 .s.photo{{background-color:#0b1220;background-size:cover;background-position:center 30%;color:#fff}}
 .s.photo::before{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.78) 100%)}}
 .s.photo>*:not(.swipe){{position:relative}}
@@ -128,9 +130,10 @@ def slide_html(sl):
         b64 = base64.b64encode(Path(sl["photo"]).read_bytes()).decode()
         style += f"background-image:url('data:image/jpeg;base64,{b64}');background-position:{sl.get('pos', 'center 30%')};"
         sl.setdefault("theme", "photo")
+    after = f'<div class="kick after">{md(sl["after"])}</div>' if sl.get("after") else ""
     swipe = '<div class="swipe">SWIPE &rarr;</div>' if sl.get("swipe") else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div class="s {sl.get("theme", "")} {sl.get("cls", "")}" style="{style};position:relative"><div class="main">{out}<div class="art">{art}</div></div>'
+            f'<div class="s {sl.get("theme", "")} {sl.get("cls", "")}" style="{style};position:relative"><div class="main">{out}<div class="art">{art}</div>{after}</div>'
             f'<div class="src">{md(sl.get("src", ""))}</div>'
             f'<div class="foot"><div class="brand">WEALTH BRIDGE NETWORK</div>{badge()}</div>{swipe}</div></body></html>')
 
