@@ -1,7 +1,7 @@
 # Chongqing UGC brand deal - 8-slide carousel: photo hook, deal checklist (empty boxes), then 1/4-4/4 check-off slides
 # (stay, meals photo, tour photo, videos), 10 creators wanted, apply CTA.
 # Render: python3 scripts/render_doodle.py content/chongqing_deal.py $PWD/posts/
-# Photos: supplied by the user (assets/photos/chongqing-night.jpg, chongqing-chef.jpg, chongqing-monorail.jpg).
+# Photos: supplied by the user (assets/photos/chongqing-night.jpg, chongqing-chef.jpg, chongqing-monorail.jpg, creator-desk.jpg).
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -12,6 +12,7 @@ from five_ways import grid
 G = "#139A52"
 
 MINT = "#2FE08A"
+DESK = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "creator-desk.jpg")
 TRAIN = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-monorail.jpg")
 CHEF = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-chef.jpg")
 PHOTO = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-night.jpg")
@@ -70,10 +71,8 @@ dict(id="59-chongqing-ugc", pillar="Brand deals", title="Chongqing UGC brand dea
       kick="Eat your way through *Chongqing*, the home of *hotpot.*", vh=10),
  dict(step="3/4", hook="A *free*\ncity tour.", hs=136, photo=TRAIN, pos="center",
       kick="See the city where *trains run through buildings.*", vh=10),
- dict(step="4/4", hook="Your part:\n*4 videos.*", hs=136,
-      kick="*1 minute each*, filmed during your stay.",
-      scene=ground(40, 860, 420) + figure(170, 420, 1.0, "point", "grin")
-      + reel(420, 420, 0.72) + reel(550, 420, 0.72) + reel(680, 420, 0.72) + reel(810, 420, 0.72), vh=440),
+ dict(step="4/4", hook="Your part:\n*4 videos.*", hs=136, photo=DESK, pos="center",
+      kick="*1 minute each*, filmed during your stay.", vh=10),
  dict(hook="We need\n*10*\n*creators.*", hs=150,
       kick="*UGC creators* who can film, edit and tell a city's story.",
       scene=ground(40, 860, 330) + crowd(450, 330, 1.3, n=5, mood="flat") + camera(450, 150, 0.55), vh=350),
