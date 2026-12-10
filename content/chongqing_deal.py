@@ -77,7 +77,7 @@ dict(id="59-chongqing-ugc", pillar="Brand deals", title="Chongqing UGC brand dea
       kick="*UGC creators* who can film, edit and tell a city's story.",
       scene=ground(40, 860, 330) + crowd(450, 330, 1.3, n=5, mood="flat") + camera(450, 150, 0.55), vh=350),
  dict(hook="Spots are\n*limited.*", hs=150,
-      kick="Only *10 spots.* *Apply as a creator* through the link in bio.",
+      kick="Only *10 spots.* *Apply as a creator* and join *Silver* or *Gold* membership. Link in bio.",
       scene=ground(60, 840, 500) + figure(230, 500, 1.05, "point", "grin") + phone(600, 500, 1.25, "APPLY"), vh=520),
 ]),
 ]
