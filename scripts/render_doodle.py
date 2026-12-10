@@ -117,7 +117,7 @@ def slide_html(sl):
     if sl.get("photo"):
         import base64
         b64 = base64.b64encode(Path(sl["photo"]).read_bytes()).decode()
-        style += f"background-image:url('data:image/jpeg;base64,{b64}');"
+        style += f"background-image:url('data:image/jpeg;base64,{b64}');background-position:{sl.get('pos', 'center 30%')};"
         sl.setdefault("theme", "photo")
     swipe = '<div class="swipe">SWIPE &rarr;</div>' if sl.get("swipe") else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
