@@ -1,7 +1,7 @@
 # Chongqing UGC brand deal - 8-slide carousel: photo hook, deal checklist (empty boxes), then 1/4-4/4 check-off slides
 # (stay, meals photo, tour photo, videos), 10 creators wanted, apply CTA.
 # Render: python3 scripts/render_doodle.py content/chongqing_deal.py $PWD/posts/
-# Photos: supplied by the user (assets/photos/chongqing-night.jpg, chongqing-chef.jpg, chongqing-monorail.jpg, creator-desk.jpg).
+# Photos: supplied by the user (assets/photos/chongqing-night.jpg, chongqing-chef.jpg, chongqing-monorail.jpg, creator-desk.jpg, chongqing-hotel.jpg).
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -12,6 +12,7 @@ from five_ways import grid
 G = "#139A52"
 
 MINT = "#2FE08A"
+HOTEL = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-hotel.jpg")
 DESK = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "creator-desk.jpg")
 TRAIN = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-monorail.jpg")
 CHEF = str(Path(__file__).resolve().parent.parent / "assets" / "photos" / "chongqing-chef.jpg")
@@ -64,9 +65,8 @@ dict(id="59-chongqing-ugc", pillar="Brand deals", title="Chongqing UGC brand dea
           (lambda x, y: skyline(x, y - 10, 0.36) + pin(x + 80, y - 120, 0.36, fill=MINT), "Free city tour", "See Chongqing"),
           (lambda x, y: reel(x, y - 5, 0.68), "Your part", "4 videos, 1 min each"),
       ])),
- dict(step="1/4", hook="2 nights,\n*covered.*", hs=136,
-      kick="Your stay in *Chongqing* is on us.",
-      scene=ground(40, 860, 420) + bed(300, 420, 1.6) + figure(660, 420, 1.0, "up", "grin"), vh=440),
+ dict(step="1/4", hook="2 nights,\n*covered.*", hs=136, photo=HOTEL, pos="center 40%",
+      kick="Your stay in *Chongqing* is on us.", vh=10),
  dict(step="2/4", hook="Breakfast\n& dinner,\n*on us.*", hs=136, photo=CHEF, pos="center 62%",
       kick="Eat your way through *Chongqing*, the home of *hotpot.*", vh=10),
  dict(step="3/4", hook="A *free*\ncity tour.", hs=136, photo=TRAIN, pos="center",
