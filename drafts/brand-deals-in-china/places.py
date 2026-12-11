@@ -1,7 +1,7 @@
-"""'10 things China has to offer' carousel: money-photo cover, 10 numbered photo slides (big Anton word, subline band,
-WBN footer). #10 is the Shanghai 'Brand deals in China' image made by compose.py (run that first).
+"""'N things China has to offer' carousel: money-photo cover, N numbered photo slides (big Anton word, subline band,
+WBN footer). The last item is the Shanghai 'Brand deals in China' image made by compose.py (run that first).
 Usage: python3 drafts/brand-deals-in-china/compose.py && python3 drafts/brand-deals-in-china/places.py
-  -> writes slide-01.jpg (cover) ... slide-11.jpg next to this file
+  -> writes slide-01.jpg (cover) ... slide-NN.jpg next to this file
 """
 from pathlib import Path
 import numpy as np
@@ -25,6 +25,7 @@ SLIDES = [
     ("china-ev.jpg", (55, 0, 644, 736), ["EV CARS"], "Electric supercars like the *BYD U9.*"),
     ("china-hotpot.jpg", (0, 300, 736, 1220), ["FOOD"], "*Hotpot* nights under red lanterns."),
     ("china-tea.jpg", (0, 80, 736, 1000), ["TEA"], "Tea ceremonies, a tradition *thousands of years old.*"),
+    ("china-spa.jpg", (0, 30, 736, 950), ["SPAS"], "Luxury *spa days* to recharge."),
 ]
 BRAND_SUB = "We connect *creators* with brands in China."
 
@@ -151,12 +152,14 @@ def cover(out):
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     m = MINT + (255,)
-    y = word_line(d, 90, "10 THINGS", size=300, colors=[m, m] + [None] * 7) + 30
+    n = str(len(SLIDES) + 1)
+    t = f"{n} THINGS"
+    y = word_line(d, 90, t, size=300, colors=[m] * len(n) + [None] * (len(t) - len(n))) + 30
     word_line(d, y, "CHINA HAS TO OFFER", size=200)
     sh = layer.split()[3].filter(ImageFilter.GaussianBlur(16)).point(lambda p: p * 0.5)
     shadow = Image.new("RGBA", im.size, (0, 0, 0, 0)); shadow.putalpha(sh)
     im = Image.alpha_composite(Image.alpha_composite(im, shadow), layer)
-    finish(im, "*Swipe* to see all 10.", out)
+    finish(im, f"*Swipe* to see all {n}.", out)
 
 
 if __name__ == "__main__":
