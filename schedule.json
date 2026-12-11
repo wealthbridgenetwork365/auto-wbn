@@ -920,7 +920,7 @@
    "posted_at": "2026-12-10T13:08"
   },
   {
-   "slot_et": null,
+   "slot_et": "2026-12-10T21:24",
    "id": "60-china-5-things-part1",
    "title": "5 things China has to offer, part 1 (beaches, snow, shopping, rivers, mountains)",
    "pillar": "Traveling to China",
@@ -935,8 +935,10 @@
     "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-06.jpg",
     "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-07.jpg"
    ],
-   "status": "draft",
-   "note": "Split from the 12-slide '10 things' carousel (posting tool max 10 images). Approved by user."
+   "status": "posted",
+   "note": "Split from the 12-slide '10 things' carousel (posting tool max 10 images). Approved by user. Posted on user request.",
+   "media_id": "18119141309026573",
+   "posted_at": "2026-12-10T21:24"
   },
   {
    "slot_et": null,
