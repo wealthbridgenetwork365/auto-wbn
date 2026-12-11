@@ -92,15 +92,24 @@ def grad(alpha_top, alpha_bot):
     return g
 
 
-def badge(im, num):
-    """Mint pill with the item number, top centre."""
-    f = ImageFont.truetype(ANTON, 46)
-    t = f"{num:02d}"
-    w = f.getlength(t)
+def badge(im, num, total=None):
+    """Ticked mint box + 'n/total' label, top centre (same check-off look as the Chongqing post)."""
+    total = total or len(SLIDES)
+    f = ImageFont.truetype(ANTON, 54)
+    t = f"{num}/{total}"
+    box, gap = 64, 18
+    w = box + gap + f.getlength(t)
+    x0, y0 = 540 - w / 2, 34
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((540 - w / 2 - 26, 40, 540 + w / 2 + 26, 104), 32, fill=MINT + (255,))
-    top = f.getbbox("0")[1]
-    d.text((540 - w / 2, 72 - (f.getbbox("0")[3] - top) / 2 - top), t, font=f, fill=(17, 17, 17))
+    # soft shadow behind the group for contrast on bright photos
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((x0 - 18, y0 - 10, x0 + w + 18, y0 + box + 10), 20, fill=(0, 0, 0, 110))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((x0, y0, x0 + box, y0 + box), 13, fill=MINT + (255,), outline=(17, 17, 17), width=6)
+    d.line([(x0 + 15, y0 + 34), (x0 + 28, y0 + 47), (x0 + 50, y0 + 18)], fill=(17, 17, 17), width=8, joint="curve")
+    top, bot = f.getbbox("0")[1], f.getbbox("0")[3]
+    d.text((x0 + box + gap, y0 + box / 2 - (bot - top) / 2 - top), t, font=f, fill=(255, 255, 255))
     return im
 
 
