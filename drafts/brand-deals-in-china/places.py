@@ -125,13 +125,13 @@ def heading(im, lines, y=150):
     return Image.alpha_composite(Image.alpha_composite(im, shadow), layer)
 
 
-def slide(src, box, lines, sub, out, num=None, im=None):
+def slide(src, box, lines, sub, out, num=None, im=None, total=None):
     if im is None:
         im = Image.open(PHOTOS / src).convert("RGB").crop(box).resize((1080, 1350), Image.LANCZOS)
         im = Image.alpha_composite(im.convert("RGBA"), grad(150, 170))
         im = heading(im, lines)
     if num:
-        im = badge(im, num)
+        im = badge(im, num, total)
     finish(im, sub, out)
 
 
@@ -156,19 +156,31 @@ def finish(im, sub, out):
     im.convert("RGB").save(out, quality=93)
 
 
-def cover(out):
+def cover(out, n=None, part=None, parts=None):
     im = Image.open(PHOTOS / "china-yuan.jpg").convert("RGB").crop((0, 0, 736, 920)).resize((1080, 1350), Image.LANCZOS)
     im = Image.alpha_composite(im.convert("RGBA"), grad(190, 170))
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     m = MINT + (255,)
-    n = str(len(SLIDES) + (1 if INCLUDE_BRAND else 0))
+    n = str(n or len(SLIDES) + (1 if INCLUDE_BRAND else 0))
     t = f"{n} THINGS"
     y = word_line(d, 90, t, size=300, colors=[m] * len(n) + [None] * (len(t) - len(n))) + 30
-    word_line(d, y, "CHINA HAS TO OFFER", size=200)
+    y = word_line(d, y, "CHINA HAS TO OFFER", size=200)
     sh = layer.split()[3].filter(ImageFilter.GaussianBlur(16)).point(lambda p: p * 0.5)
     shadow = Image.new("RGBA", im.size, (0, 0, 0, 0)); shadow.putalpha(sh)
     im = Image.alpha_composite(Image.alpha_composite(im, shadow), layer)
+    if part:  # mint "PART 1 OF 2" pill under the title
+        f = ImageFont.truetype(ANTON, 58)
+        lab = f"PART {part} OF {parts}"
+        tr = 6
+        w = sum(f.getlength(c) for c in lab) + tr * (len(lab) - 1)
+        x0, y0 = 540 - w / 2, y + 40
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((x0 - 30, y0, x0 + w + 30, y0 + 84), 42, fill=MINT + (255,))
+        top, bot = f.getbbox("P")[1], f.getbbox("P")[3]
+        x = x0
+        for c in lab:
+            d.text((x, y0 + 42 - (bot - top) / 2 - top), c, font=f, fill=(17, 17, 17)); x += f.getlength(c) + tr
     finish(im, f"*Swipe* to see all {n}.", out)
 
 
@@ -229,16 +241,17 @@ def closing(out):
     im.convert("RGB").save(out, quality=93)
 
 
+PARTS = 2  # carousel split in two (posting tool takes at most 10 images per carousel)
+
+
 if __name__ == "__main__":
-    cover(HERE / "slide-01.jpg")
-    for i, (src, box, lines, sub) in enumerate(SLIDES, 1):
-        slide(src, box, lines, sub, HERE / f"slide-{i + 1:02d}.jpg", num=i)
-        print("slide", i + 1, lines)
-    closing(HERE / f"slide-{len(SLIDES) + 2:02d}.jpg")
-    print("slide", len(SLIDES) + 2, "CLOSING")
-    if not INCLUDE_BRAND:
-        raise SystemExit
-    n = len(SLIDES) + 1
-    brand = Image.open(HERE / "brand-deals-in-china.jpg").convert("RGBA")
-    slide(None, None, None, BRAND_SUB, HERE / f"slide-{n + 1:02d}.jpg", num=n, im=brand)
-    print("slide", n + 1, "BRAND DEALS IN CHINA")
+    per = len(SLIDES) // PARTS
+    for k in range(PARTS):
+        items = SLIDES[k * per:(k + 1) * per]
+        out = HERE / f"part{k + 1}"
+        out.mkdir(exist_ok=True)
+        cover(out / "slide-01.jpg", n=len(items), part=k + 1, parts=PARTS)
+        for i, (src, box, lines, sub) in enumerate(items, 1):
+            slide(src, box, lines, sub, out / f"slide-{i + 1:02d}.jpg", num=i, total=len(items))
+        closing(out / f"slide-{len(items) + 2:02d}.jpg")
+        print(f"part {k + 1}:", [l for _, _, l, _ in items], "->", len(items) + 2, "slides")

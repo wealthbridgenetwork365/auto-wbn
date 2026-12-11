@@ -921,28 +921,41 @@
   },
   {
    "slot_et": null,
-   "id": "60-china-10-things",
-   "title": "10 things China has to offer",
+   "id": "60-china-5-things-part1",
+   "title": "5 things China has to offer, part 1 (beaches, snow, shopping, rivers, mountains)",
    "pillar": "Traveling to China",
    "series": "ad-hoc",
    "caption": "Building Bridges | Creating Access",
    "image_urls": [
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-01.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-02.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-03.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-04.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-05.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-06.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-07.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-08.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-09.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-10.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-11.jpg",
-    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-12.jpg"
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-01.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-02.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-03.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-04.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-05.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-06.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part1/slide-07.jpg"
    ],
-   "status": "failed",
-   "note": "Posting on user request",
-   "error": "Error calling tool 'execute_action': Invalid params for action create_carousel_post: image_urls: List should have at most 10 items after validation, not 12"
+   "status": "draft",
+   "note": "Split from the 12-slide '10 things' carousel (posting tool max 10 images). Approved by user."
+  },
+  {
+   "slot_et": null,
+   "id": "60-china-5-things-part2",
+   "title": "5 things China has to offer, part 2 (modern lifestyle, EV cars, food, tea, spas)",
+   "pillar": "Traveling to China",
+   "series": "ad-hoc",
+   "caption": "Building Bridges | Creating Access",
+   "image_urls": [
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part2/slide-01.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part2/slide-02.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part2/slide-03.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part2/slide-04.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part2/slide-05.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part2/slide-06.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-5-things-part2/slide-07.jpg"
+   ],
+   "status": "draft",
+   "note": "Split from the 12-slide '10 things' carousel (posting tool max 10 images). Approved by user."
   }
  ]
 }
