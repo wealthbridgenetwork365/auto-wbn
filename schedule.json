@@ -918,6 +918,30 @@
    "note": "Posted on user request",
    "media_id": "18159212479558807",
    "posted_at": "2026-12-10T13:08"
+  },
+  {
+   "slot_et": null,
+   "id": "60-china-10-things",
+   "title": "10 things China has to offer",
+   "pillar": "Traveling to China",
+   "series": "ad-hoc",
+   "caption": "Building Bridges | Creating Access",
+   "image_urls": [
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-01.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-02.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-03.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-04.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-05.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-06.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-07.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-08.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-09.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-10.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-11.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-12.jpg"
+   ],
+   "status": "draft",
+   "note": "Posting on user request"
   }
  ]
 }
