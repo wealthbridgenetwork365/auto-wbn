@@ -1,5 +1,5 @@
 """Photo slides for the 'Brand deals in China' carousel: big Anton word, short subline on a dark band, WBN footer.
-Usage: python3 drafts/brand-deals-in-china/places.py  -> writes slide-02.jpg ... slide-07.jpg next to this file
+Usage: python3 drafts/brand-deals-in-china/places.py  -> writes slide-02.jpg ... slide-08.jpg next to this file
 """
 from pathlib import Path
 import numpy as np
@@ -20,6 +20,7 @@ SLIDES = [
     ("china-river.jpg", (0, 40, 736, 960), ["RIVERS"], "Canal towns like *Zhouzhuang*, with stone bridges and koi."),
     ("china-mountains.jpg", (0, 60, 576, 780), ["MOUNTAINS"], "Peaks above the clouds, with *temples on the ridges.*"),
     ("china-modern.jpg", (0, 280, 736, 1200), ["MODERN", "LIFESTYLE"], "Rooftop views over *Shanghai's skyline.*"),
+    ("china-ev.jpg", (55, 0, 644, 736), ["EV CARS"], "Electric supercars like the *BYD U9.*"),
 ]
 
 
