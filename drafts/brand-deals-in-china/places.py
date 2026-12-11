@@ -173,7 +173,6 @@ def cover(out):
 
 
 CLOSE_ROWS = [
-    ("JOB SEEKERS", "Opportunities to relocate"),
     ("MANUFACTURERS", "Sourcing agents"),
     ("CREATORS", "Brand deals"),
     ("ATHLETES", "Endorsements"),
@@ -182,26 +181,26 @@ CLOSE_CTA = "Want access to *opportunities?* Join our network as a *Silver* or *
 
 
 def closing(out):
-    """Closing slide: darkened Shanghai skyline, 'We build bridges & create access', who we serve, CTA."""
+    """Closing slide: darkened Shanghai skyline, who we serve, membership CTA."""
     src = Image.open(HERE / "shanghai-clean.png").convert("RGB").crop((0, 100, 736, 1020)).resize((1080, 1350), Image.LANCZOS)
     im = Image.alpha_composite(src.convert("RGBA"), Image.new("RGBA", (1080, 1350), (0, 0, 0, 165)))
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     m = MINT + (255,)
-    y = word_line(d, 110, "WE BUILD BRIDGES", size=150) + 26
-    y = word_line(d, y, "& CREATE ACCESS", size=150, colors=[None, None] + [m] * 13) + 56
+    step = 180
+    y = (980 - step * len(CLOSE_ROWS)) // 2 + 40  # rows centred above the CTA band
     im = Image.alpha_composite(im, layer)
     d = ImageDraw.Draw(im)
-    fl = ImageFont.truetype(POPB, 28)
-    fv = ImageFont.truetype(POPB, 46)
+    fl = ImageFont.truetype(POPB, 34)
+    fv = ImageFont.truetype(POPB, 70)
     for lab, val in CLOSE_ROWS:
         # label in mint caps with tracking, value in white, thin divider
         x = 96
         for c in "FOR " + lab:
             d.text((x, y), c, font=fl, fill=MINT); x += fl.getlength(c) + 4
-        d.text((96, y + 40), val, font=fv, fill=(255, 255, 255))
-        y += 116
-        d.line((96, y - 14, 984, y - 14), fill=(255, 255, 255, 70), width=2)
+        d.text((96, y + 48), val, font=fv, fill=(255, 255, 255))
+        y += step
+        d.line((96, y - 26, 984, y - 26), fill=(255, 255, 255, 70), width=2)
     finish(im, CLOSE_CTA, out)
 
 
