@@ -163,11 +163,46 @@ def cover(out):
     finish(im, f"*Swipe* to see all {n}.", out)
 
 
+CLOSE_ROWS = [
+    ("JOB SEEKERS", "Opportunities to relocate"),
+    ("MANUFACTURERS", "Sourcing agents"),
+    ("CREATORS", "Brand deals"),
+    ("ATHLETES", "Endorsements"),
+]
+CLOSE_CTA = "*Apply* and become a *Silver* or *Gold* member. Link in bio."
+
+
+def closing(out):
+    """Closing slide: darkened Shanghai skyline, 'We build bridges & create access', who we serve, CTA."""
+    src = Image.open(HERE / "shanghai-clean.png").convert("RGB").crop((0, 100, 736, 1020)).resize((1080, 1350), Image.LANCZOS)
+    im = Image.alpha_composite(src.convert("RGBA"), Image.new("RGBA", (1080, 1350), (0, 0, 0, 165)))
+    layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    m = MINT + (255,)
+    y = word_line(d, 110, "WE BUILD BRIDGES", size=150) + 26
+    y = word_line(d, y, "& CREATE ACCESS", size=150, colors=[None, None] + [m] * 13) + 70
+    im = Image.alpha_composite(im, layer)
+    d = ImageDraw.Draw(im)
+    fl = ImageFont.truetype(POPB, 28)
+    fv = ImageFont.truetype(POPB, 50)
+    for lab, val in CLOSE_ROWS:
+        # label in mint caps with tracking, value in white, thin divider
+        x = 96
+        for c in "FOR " + lab:
+            d.text((x, y), c, font=fl, fill=MINT); x += fl.getlength(c) + 4
+        d.text((96, y + 40), val, font=fv, fill=(255, 255, 255))
+        y += 130
+        d.line((96, y - 14, 984, y - 14), fill=(255, 255, 255, 70), width=2)
+    finish(im, CLOSE_CTA, out)
+
+
 if __name__ == "__main__":
     cover(HERE / "slide-01.jpg")
     for i, (src, box, lines, sub) in enumerate(SLIDES, 1):
         slide(src, box, lines, sub, HERE / f"slide-{i + 1:02d}.jpg", num=i)
         print("slide", i + 1, lines)
+    closing(HERE / f"slide-{len(SLIDES) + 2:02d}.jpg")
+    print("slide", len(SLIDES) + 2, "CLOSING")
     if not INCLUDE_BRAND:
         raise SystemExit
     n = len(SLIDES) + 1
