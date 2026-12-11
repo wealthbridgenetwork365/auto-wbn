@@ -940,8 +940,9 @@
     "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-11.jpg",
     "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/60-china-10-things/slide-12.jpg"
    ],
-   "status": "draft",
-   "note": "Posting on user request"
+   "status": "failed",
+   "note": "Posting on user request",
+   "error": "Error calling tool 'execute_action': Invalid params for action create_carousel_post: image_urls: List should have at most 10 items after validation, not 12"
   }
  ]
 }
