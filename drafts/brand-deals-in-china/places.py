@@ -177,27 +177,56 @@ CLOSE_CTA = "Want access to *opportunities?* Join our network as a *Silver* or *
 
 
 def closing(out):
-    """Closing slide: darkened Shanghai skyline, who we serve, membership CTA."""
-    src = Image.open(HERE / "shanghai-clean.png").convert("RGB").crop((0, 100, 736, 1020)).resize((1080, 1350), Image.LANCZOS)
-    im = Image.alpha_composite(src.convert("RGBA"), Image.new("RGBA", (1080, 1350), (0, 0, 0, 95 if not CLOSE_ROWS else 165)))
-    layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    m = MINT + (255,)
-    step = 180
-    y = (980 - step * max(len(CLOSE_ROWS), 1)) // 2 + 40  # rows centred above the CTA band
-    im = Image.alpha_composite(im, layer)
+    """Closing slide: white background, black Anton headline with mint highlight, membership line, link-in-bio pill."""
+    INK = (17, 17, 17)
+    im = Image.new("RGBA", (1080, 1350), (255, 255, 255, 255))
     d = ImageDraw.Draw(im)
-    fl = ImageFont.truetype(POPB, 34)
-    fv = ImageFont.truetype(POPB, 70)
-    for lab, val in CLOSE_ROWS:
-        # label in mint caps with tracking, value in white, thin divider
+    HEAD = [("WANT", False), ("ACCESS TO", False), ("OPPORTUNITIES?", True)]
+    # size the Anton headline so the longest line (plus highlight padding) fits inside the 96px margins
+    ref = ImageFont.truetype(ANTON, 100)
+    longest = max(ref.getlength(ln) + 6 * (len(ln) - 1) for ln, _ in HEAD)
+    f = ImageFont.truetype(ANTON, int(100 * (1080 - 2 * 96 - 32) / longest))
+    top, bot = f.getbbox("B")[1], f.getbbox("B")[3]
+    capH = bot - top
+    y = 235
+    for ln, hi in HEAD:
+        w = f.getlength(ln) + 6 * (len(ln) - 1)
         x = 96
-        for c in "FOR " + lab:
-            d.text((x, y), c, font=fl, fill=MINT); x += fl.getlength(c) + 4
-        d.text((96, y + 48), val, font=fv, fill=(255, 255, 255))
-        y += step
-        d.line((96, y - 26, 984, y - 26), fill=(255, 255, 255, 70), width=2)
-    finish(im, CLOSE_CTA, out)
+        if hi:  # mint highlighter bar behind the word
+            d.rectangle((x - 16, y - 20, x + w + 16, y + capH + 20), fill=MINT + (255,))
+        for c in ln:
+            d.text((x, y - top), c, font=f, fill=INK); x += f.getlength(c) + 6
+        y += capH + 54
+    y += 30
+    fb = ImageFont.truetype(POPB, 50)
+    for ln in ["Join our network as a", "Silver or Gold member."]:
+        x = 96
+        for word in ln.split(" "):
+            col = (19, 154, 82) if word.strip(".") in ("Silver", "Gold") else INK
+            d.text((x, y), word, font=fb, fill=col); x += fb.getlength(word + " ")
+        y += 68
+    y += 26
+    fm = ImageFont.truetype(POPM, 44)
+    x = 96
+    for word in "New opportunities every month.".split(" "):
+        col = (19, 154, 82) if word in ("every", "month.") else (68, 68, 68)
+        d.text((x, y), word, font=fm, fill=col); x += fm.getlength(word + " ")
+    y += 120
+    # link-in-bio pill
+    fp = ImageFont.truetype(POPB, 42)
+    t = "LINK IN BIO"
+    tw = sum(fp.getlength(c) + 4 for c in t) - 4
+    d.rounded_rectangle((96, y, 96 + tw + 80, y + 92), 46, fill=INK)
+    x = 136
+    for c in t:
+        d.text((x, y + 20), c, font=fp, fill=(255, 255, 255)); x += fp.getlength(c) + 4
+    # footer
+    fo = ImageFont.truetype(POPM, 30)
+    t, trk = "WEALTH BRIDGE NETWORK", 10.2
+    x = (1080 - (sum(fo.getlength(c) for c in t) + trk * (len(t) - 1))) / 2
+    for c in t:
+        d.text((x, 1268), c, font=fo, fill=INK); x += fo.getlength(c) + trk
+    im.convert("RGB").save(out, quality=93)
 
 
 if __name__ == "__main__":
