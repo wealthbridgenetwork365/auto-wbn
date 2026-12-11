@@ -1,5 +1,7 @@
-"""Photo slides for the 'Brand deals in China' carousel: big Anton word, short subline on a dark band, WBN footer.
-Usage: python3 drafts/brand-deals-in-china/places.py  -> writes slide-02.jpg ... slide-08.jpg next to this file
+"""'10 things China has to offer' carousel: money-photo cover, 10 numbered photo slides (big Anton word, subline band,
+WBN footer). #10 is the Shanghai 'Brand deals in China' image made by compose.py (run that first).
+Usage: python3 drafts/brand-deals-in-china/compose.py && python3 drafts/brand-deals-in-china/places.py
+  -> writes slide-01.jpg (cover) ... slide-11.jpg next to this file
 """
 from pathlib import Path
 import numpy as np
@@ -21,20 +23,24 @@ SLIDES = [
     ("china-mountains.jpg", (0, 60, 576, 780), ["MOUNTAINS"], "Peaks above the clouds, with *temples on the ridges.*"),
     ("china-modern.jpg", (0, 280, 736, 1200), ["MODERN", "LIFESTYLE"], "Rooftop views over *Shanghai's skyline.*"),
     ("china-ev.jpg", (55, 0, 644, 736), ["EV CARS"], "Electric supercars like the *BYD U9.*"),
+    ("china-hotpot.jpg", (0, 300, 736, 1220), ["FOOD"], "*Hotpot* nights under red lanterns."),
+    ("china-tea.jpg", (0, 80, 736, 1000), ["TEA"], "Tea ceremonies, a tradition *thousands of years old.*"),
 ]
+BRAND_SUB = "We connect *creators* with brands in China."
 
 
-def word_line(d, y, txt, maxw=930, size=300, track=14):
+def word_line(d, y, txt, maxw=930, size=300, track=14, colors=None):
     f = ImageFont.truetype(ANTON, size)
     ws = [f.getlength(c) for c in txt]
     w = sum(ws) + track * (len(txt) - 1)
     if w > maxw:  # shrink to fit
         k = maxw / w
-        return word_line(d, y, txt, maxw, int(size * k), track * k)
+        return word_line(d, y, txt, maxw, int(size * k), track * k, colors)
     top, bot = f.getbbox("B")[1], f.getbbox("B")[3]
     x = (1080 - w) / 2
-    for c, cw in zip(txt, ws):
-        d.text((x, y - top), c, font=f, fill=(255, 255, 255, 240))
+    for i, (c, cw) in enumerate(zip(txt, ws)):
+        col = colors[i] if colors and colors[i] else (255, 255, 255, 240)
+        d.text((x, y - top), c, font=f, fill=col)
         x += cw + track
     return y + bot - top
 
@@ -84,18 +90,41 @@ def grad(alpha_top, alpha_bot):
     return g
 
 
-def slide(src, box, lines, sub, out):
-    im = Image.open(PHOTOS / src).convert("RGB").crop(box).resize((1080, 1350), Image.LANCZOS)
-    im = Image.alpha_composite(im.convert("RGBA"), grad(150, 170))
+def badge(im, num):
+    """Mint pill with the item number, top centre."""
+    f = ImageFont.truetype(ANTON, 46)
+    t = f"{num:02d}"
+    w = f.getlength(t)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((540 - w / 2 - 26, 40, 540 + w / 2 + 26, 104), 32, fill=MINT + (255,))
+    top = f.getbbox("0")[1]
+    d.text((540 - w / 2, 72 - (f.getbbox("0")[3] - top) / 2 - top), t, font=f, fill=(17, 17, 17))
+    return im
+
+
+def heading(im, lines, y=150):
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    y = 120
     size = 300 if len(lines) == 1 else 190
     for ln in lines:
-        y = word_line(d, y, ln, size=size) + 28
+        txt, fill = (ln if isinstance(ln, tuple) else (ln, None))
+        y = word_line(d, y, txt, size=size if fill is None else fill) + 28
     sh = layer.split()[3].filter(ImageFilter.GaussianBlur(16)).point(lambda p: p * 0.45)
     shadow = Image.new("RGBA", im.size, (0, 0, 0, 0)); shadow.putalpha(sh)
-    im = Image.alpha_composite(Image.alpha_composite(im, shadow), layer)
+    return Image.alpha_composite(Image.alpha_composite(im, shadow), layer)
+
+
+def slide(src, box, lines, sub, out, num=None, im=None):
+    if im is None:
+        im = Image.open(PHOTOS / src).convert("RGB").crop(box).resize((1080, 1350), Image.LANCZOS)
+        im = Image.alpha_composite(im.convert("RGBA"), grad(150, 170))
+        im = heading(im, lines)
+    if num:
+        im = badge(im, num)
+    finish(im, sub, out)
+
+
+def finish(im, sub, out):
     # subline on a dark rounded band
     d = ImageDraw.Draw(im)
     f = ImageFont.truetype(POPB, 40)
@@ -116,7 +145,26 @@ def slide(src, box, lines, sub, out):
     im.convert("RGB").save(out, quality=93)
 
 
+def cover(out):
+    im = Image.open(PHOTOS / "china-yuan.jpg").convert("RGB").crop((0, 0, 736, 920)).resize((1080, 1350), Image.LANCZOS)
+    im = Image.alpha_composite(im.convert("RGBA"), grad(190, 170))
+    layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    m = MINT + (255,)
+    y = word_line(d, 90, "10 THINGS", size=300, colors=[m, m] + [None] * 7) + 30
+    word_line(d, y, "CHINA HAS TO OFFER", size=200)
+    sh = layer.split()[3].filter(ImageFilter.GaussianBlur(16)).point(lambda p: p * 0.5)
+    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0)); shadow.putalpha(sh)
+    im = Image.alpha_composite(Image.alpha_composite(im, shadow), layer)
+    finish(im, "*Swipe* to see all 10.", out)
+
+
 if __name__ == "__main__":
-    for i, (src, box, lines, sub) in enumerate(SLIDES, 2):
-        slide(src, box, lines, sub, HERE / f"slide-{i:02d}.jpg")
-        print("slide", i, lines)
+    cover(HERE / "slide-01.jpg")
+    for i, (src, box, lines, sub) in enumerate(SLIDES, 1):
+        slide(src, box, lines, sub, HERE / f"slide-{i + 1:02d}.jpg", num=i)
+        print("slide", i + 1, lines)
+    n = len(SLIDES) + 1
+    brand = Image.open(HERE / "brand-deals-in-china.jpg").convert("RGBA")
+    slide(None, None, None, BRAND_SUB, HERE / f"slide-{n + 1:02d}.jpg", num=n, im=brand)
+    print("slide", n + 1, "BRAND DEALS IN CHINA")
