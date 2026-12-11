@@ -178,7 +178,7 @@ CLOSE_ROWS = [
     ("CREATORS", "Brand deals"),
     ("ATHLETES", "Endorsements"),
 ]
-CLOSE_CTA = "*Apply* and become a *Silver* or *Gold* member. Link in bio."
+CLOSE_CTA = "Want access to *opportunities?* Join our network as a *Silver* or *Gold* member. New opportunities *every month.* Link in bio."
 
 
 def closing(out):
@@ -189,18 +189,18 @@ def closing(out):
     d = ImageDraw.Draw(layer)
     m = MINT + (255,)
     y = word_line(d, 110, "WE BUILD BRIDGES", size=150) + 26
-    y = word_line(d, y, "& CREATE ACCESS", size=150, colors=[None, None] + [m] * 13) + 70
+    y = word_line(d, y, "& CREATE ACCESS", size=150, colors=[None, None] + [m] * 13) + 56
     im = Image.alpha_composite(im, layer)
     d = ImageDraw.Draw(im)
     fl = ImageFont.truetype(POPB, 28)
-    fv = ImageFont.truetype(POPB, 50)
+    fv = ImageFont.truetype(POPB, 46)
     for lab, val in CLOSE_ROWS:
         # label in mint caps with tracking, value in white, thin divider
         x = 96
         for c in "FOR " + lab:
             d.text((x, y), c, font=fl, fill=MINT); x += fl.getlength(c) + 4
         d.text((96, y + 40), val, font=fv, fill=(255, 255, 255))
-        y += 130
+        y += 116
         d.line((96, y - 14, 984, y - 14), fill=(255, 255, 255, 70), width=2)
     finish(im, CLOSE_CTA, out)
 
