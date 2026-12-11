@@ -172,23 +172,19 @@ def cover(out):
     finish(im, f"*Swipe* to see all {n}.", out)
 
 
-CLOSE_ROWS = [
-    ("MANUFACTURERS", "Sourcing agents"),
-    ("CREATORS", "Brand deals"),
-    ("ATHLETES", "Endorsements"),
-]
+CLOSE_ROWS = []  # middle rows removed at user request
 CLOSE_CTA = "Want access to *opportunities?* Join our network as a *Silver* or *Gold* member. New opportunities *every month.* Link in bio."
 
 
 def closing(out):
     """Closing slide: darkened Shanghai skyline, who we serve, membership CTA."""
     src = Image.open(HERE / "shanghai-clean.png").convert("RGB").crop((0, 100, 736, 1020)).resize((1080, 1350), Image.LANCZOS)
-    im = Image.alpha_composite(src.convert("RGBA"), Image.new("RGBA", (1080, 1350), (0, 0, 0, 165)))
+    im = Image.alpha_composite(src.convert("RGBA"), Image.new("RGBA", (1080, 1350), (0, 0, 0, 95 if not CLOSE_ROWS else 165)))
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     m = MINT + (255,)
     step = 180
-    y = (980 - step * len(CLOSE_ROWS)) // 2 + 40  # rows centred above the CTA band
+    y = (980 - step * max(len(CLOSE_ROWS), 1)) // 2 + 40  # rows centred above the CTA band
     im = Image.alpha_composite(im, layer)
     d = ImageDraw.Draw(im)
     fl = ImageFont.truetype(POPB, 34)
