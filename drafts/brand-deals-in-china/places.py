@@ -28,6 +28,7 @@ SLIDES = [
     ("china-spa.jpg", (0, 30, 736, 950), ["SPAS"], "Luxury *spa days* to recharge."),
 ]
 BRAND_SUB = "We connect *creators* with brands in China."
+INCLUDE_BRAND = False  # Shanghai "Brand deals in China" slide as the last item (removed at user request)
 
 
 def word_line(d, y, txt, maxw=930, size=300, track=14, colors=None):
@@ -152,7 +153,7 @@ def cover(out):
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     m = MINT + (255,)
-    n = str(len(SLIDES) + 1)
+    n = str(len(SLIDES) + (1 if INCLUDE_BRAND else 0))
     t = f"{n} THINGS"
     y = word_line(d, 90, t, size=300, colors=[m] * len(n) + [None] * (len(t) - len(n))) + 30
     word_line(d, y, "CHINA HAS TO OFFER", size=200)
@@ -167,6 +168,8 @@ if __name__ == "__main__":
     for i, (src, box, lines, sub) in enumerate(SLIDES, 1):
         slide(src, box, lines, sub, HERE / f"slide-{i + 1:02d}.jpg", num=i)
         print("slide", i + 1, lines)
+    if not INCLUDE_BRAND:
+        raise SystemExit
     n = len(SLIDES) + 1
     brand = Image.open(HERE / "brand-deals-in-china.jpg").convert("RGBA")
     slide(None, None, None, BRAND_SUB, HERE / f"slide-{n + 1:02d}.jpg", num=n, im=brand)
