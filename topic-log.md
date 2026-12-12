@@ -31,3 +31,4 @@
 | 2026-12-08 | Tue 2026-12-08 13:10 (posted on user request) | Brand deals | Carousel | What being a creator unlocks (6 opportunities) | 18081435158781322 |
 | 2026-12-10 | Thu 2026-12-10 13:08 (posted on user request) | Brand deals | Carousel | Chongqing UGC brand deal: 10 creators | 18159212479558807 |
 | 2026-12-10 | Thu 2026-12-10 21:24 (posted on user request) | Traveling to China | Carousel | 5 things China has to offer, part 1 | 18119141309026573 |
+| 2026-12-11 | Fri 2026-12-11 21:26 (scheduled) | Traveling to China | Carousel | 5 things China has to offer, part 2 | 18194325226407491 |
