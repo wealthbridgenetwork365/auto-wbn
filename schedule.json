@@ -978,7 +978,20 @@
     "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/61-chongqing-hotel/slide-07.jpg"
    ],
    "status": "hold",
-   "note": "Draft. Lobby photo cropped from user's Trip.com screenshot; WBN drawn logo badge (swap for assets/logo.png when supplied). Awaiting user approval and a slot."
+   "note": "Not wanted: user asked for a single WBN x DO A LAND V logo post instead (62-wbn-x-doaland). Do not post."
+  },
+  {
+   "slot_et": "",
+   "id": "62-wbn-x-doaland",
+   "title": "WBN x DO A LAND V Hotel Chongqing (co-brand logo post)",
+   "pillar": "Brand deals",
+   "series": "ad-hoc",
+   "caption": "Building Bridges | Creating Access",
+   "image_urls": [
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/62-wbn-x-doaland/slide-01.jpg"
+   ],
+   "status": "hold",
+   "note": "Single image. Hotel lobby photo only (cropped from user's Trip.com screenshot). WBN drawn badge + hotel name as text wordmark; swap in official logo files when supplied. Awaiting approval and a slot."
   }
  ]
 }
