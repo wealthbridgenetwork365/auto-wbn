@@ -47,14 +47,14 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#0d0b09;color:#f3ece2;
 .photo{{width:{W}px;height:541px;background:url('{img}') center/cover;
   border-top:2px solid rgba(201,167,122,.6);border-bottom:2px solid rgba(201,167,122,.6)}}
 .city{{font-family:Cormorant;font-style:italic;font-size:58px;letter-spacing:.04em}}
-.cn{{margin-top:6px;font-size:22px;letter-spacing:.6em;color:#c9a77a;padding-left:.6em}}
+.cn{{margin-top:14px;font-size:30px;font-weight:600;letter-spacing:.6em;color:#c9a77a;padding-left:.6em}}
 .brand{{position:absolute;bottom:62px;font-size:22px;font-weight:600;letter-spacing:.42em;color:#bdb3a6;padding-left:.42em}}
 </style></head><body><div class="bg"></div><div class="wrap">
 <div class="top"><div class="lock"><img class="wbn" src="data:image/png;base64,{wbn}"><div class="x">&times;</div>
 <div class="hotel"><div class="n">DO A LAND V</div><div class="s">HOTEL · CHONGQING</div></div></div>
 <div class="rule"></div></div>
 <div class="photo"></div>
-<div class="bot"><div class="city">Chongqing</div><div class="cn">重 庆</div></div>
+<div class="bot"><div class="city">New Hotel Partnership</div><div class="cn">2027</div></div>
 <div class="brand">WEALTH BRIDGE NETWORK</div>
 </div></body></html>"""
 
