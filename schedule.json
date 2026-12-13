@@ -960,6 +960,25 @@
    "media_id": "18194325226407491",
    "posted_at": "2026-12-11T21:26",
    "note": "Split from the 12-slide '10 things' carousel (posting tool max 10 images). Approved by user. Posted by a one-time scheduled task (Dec 11, 9:24 PM ET)."
+  },
+  {
+   "slot_et": "",
+   "id": "61-chongqing-hotel",
+   "title": "Inside a 9.3-rated Chongqing hotel (DO A LAND V Hotel)",
+   "pillar": "Traveling to China",
+   "series": "ad-hoc",
+   "caption": "Building Bridges | Creating Access",
+   "image_urls": [
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/61-chongqing-hotel/slide-01.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/61-chongqing-hotel/slide-02.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/61-chongqing-hotel/slide-03.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/61-chongqing-hotel/slide-04.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/61-chongqing-hotel/slide-05.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/61-chongqing-hotel/slide-06.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/61-chongqing-hotel/slide-07.jpg"
+   ],
+   "status": "hold",
+   "note": "Draft. Lobby photo cropped from user's Trip.com screenshot; WBN drawn logo badge (swap for assets/logo.png when supplied). Awaiting user approval and a slot."
   }
  ]
 }

@@ -135,7 +135,7 @@ def slide_html(sl):
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<div class="s {sl.get("theme", "")} {sl.get("cls", "")}" style="{style};position:relative"><div class="main">{out}<div class="art">{art}</div>{after}</div>'
             f'<div class="src">{md(sl.get("src", ""))}</div>'
-            f'<div class="foot"><div class="brand">WEALTH BRIDGE NETWORK</div>{badge()}</div>{swipe}</div></body></html>')
+            f'<div class="foot"><div class="brand">WEALTH BRIDGE NETWORK</div>{badge() or (OLD_BADGE if sl.get("logo") else "")}</div>{swipe}</div></body></html>')
 
 
 def main():
