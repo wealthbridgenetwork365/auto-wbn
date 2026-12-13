@@ -51,7 +51,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#0d0b09;color:#f3ece2;
 .brand{{position:absolute;bottom:62px;font-size:22px;font-weight:600;letter-spacing:.42em;color:#bdb3a6;padding-left:.42em}}
 </style></head><body><div class="bg"></div><div class="wrap">
 <div class="top"><div class="lock"><img class="wbn" src="data:image/png;base64,{wbn}"><div class="x">&times;</div>
-<div class="hotel"><div class="n">DO A LAND V</div><div class="s">HOTEL</div></div></div>
+<div class="hotel"><div class="n">DO A LAND V</div><div class="s">HOTEL · CHONGQING</div></div></div>
 <div class="rule"></div></div>
 <div class="photo"></div>
 <div class="bot"><div class="city">Chongqing</div><div class="cn">重 庆</div></div>
