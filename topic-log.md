@@ -32,3 +32,4 @@
 | 2026-12-10 | Thu 2026-12-10 13:08 (posted on user request) | Brand deals | Carousel | Chongqing UGC brand deal: 10 creators | 18159212479558807 |
 | 2026-12-10 | Thu 2026-12-10 21:24 (posted on user request) | Traveling to China | Carousel | 5 things China has to offer, part 1 | 18119141309026573 |
 | 2026-12-11 | Fri 2026-12-11 21:26 (scheduled) | Traveling to China | Carousel | 5 things China has to offer, part 2 | 18194325226407491 |
+| 2026-12-12 | 21:05 ET | Brand deals | WBN x DO A LAND V Hotel Chongqing: New Hotel Partnership 2027 | 17988372443899062 |

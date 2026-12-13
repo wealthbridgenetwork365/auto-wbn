@@ -981,17 +981,19 @@
    "note": "Not wanted: user asked for a single WBN x DO A LAND V logo post instead (62-wbn-x-doaland). Do not post."
   },
   {
-   "slot_et": "",
+   "slot_et": "2026-12-12T21:05",
    "id": "62-wbn-x-doaland",
-   "title": "WBN x DO A LAND V Hotel Chongqing (co-brand logo post)",
+   "title": "WBN x DO A LAND V Hotel Chongqing: New Hotel Partnership 2027",
    "pillar": "Brand deals",
    "series": "ad-hoc",
-   "caption": "Building Bridges | Creating Access",
+   "caption": "Building Bridges | Creating Access 🌴",
    "image_urls": [
     "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/62-wbn-x-doaland/slide-01.jpg"
    ],
-   "status": "hold",
-   "note": "Single image. Hotel lobby photo only. Original WBN hexagon logo (assets/logos/, from WBN Company Proposal PDF). Hotel shown as text wordmark until the official DO A LAND V logo file is supplied. Awaiting approval and a slot."
+   "status": "posted",
+   "note": "Single image post (create_image_post). Original WBN logo; hotel name as text wordmark. Posted on user request.",
+   "media_id": "17988372443899062",
+   "posted_at": "2026-12-12T21:05"
   }
  ]
 }
