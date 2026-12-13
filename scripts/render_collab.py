@@ -3,7 +3,7 @@
 Usage: python3 scripts/render_collab.py posts/62-wbn-x-doaland/
 Photo: assets/photos/chongqing-doaland-lobby.jpg (cropped from the user's Trip.com screenshot).
 Layout (1080x1350): blurred, darkened lobby photo full-bleed; the sharp photo edge-to-edge in the middle;
-logo lockup (WBN badge  x  DO A LAND V wordmark) above, CHONGQING below.
+logo lockup (original WBN hexagon logo, from the WBN Company Proposal PDF  x  DO A LAND V wordmark) above, CHONGQING below.
 """
 import base64, sys
 from pathlib import Path
@@ -27,6 +27,7 @@ def f64(name):
 def page():
     b64 = base64.b64encode(PHOTO.read_bytes()).decode()
     img = f"data:image/jpeg;base64,{b64}"
+    wbn = base64.b64encode((ROOT / "assets" / "logos" / "wbn-cream.png").read_bytes()).decode()
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Cormorant;src:url('data:font/ttf;base64,{f64("CormorantGaramond.ttf")}')}}
 @font-face{{font-family:Manrope;src:url('data:font/ttf;base64,{f64("Manrope.ttf")}')}}
@@ -35,6 +36,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#0d0b09;color:#f3ece2;
 .bg{{position:absolute;inset:-60px;background:url('{img}') center/cover;filter:blur(38px) brightness(.42) saturate(1.1)}}
 .wrap{{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px}}
 .lock{{display:flex;align-items:center;gap:44px}}
+.wbn{{height:190px;width:auto}}
 .x{{font-family:Cormorant;font-weight:300;font-size:92px;color:#c9a77a;line-height:1}}
 .hotel{{text-align:center;line-height:1}}
 .hotel .n{{font-family:Cormorant;font-weight:500;font-size:74px;letter-spacing:.06em}}
@@ -46,7 +48,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#0d0b09;color:#f3ece2;
 .cn{{margin-top:6px;font-size:22px;letter-spacing:.6em;color:#c9a77a;padding-left:.6em}}
 .brand{{position:absolute;bottom:62px;font-size:22px;font-weight:600;letter-spacing:.42em;color:#bdb3a6;padding-left:.42em}}
 </style></head><body><div class="bg"></div><div class="wrap">
-<div class="lock">{BADGE}<div class="x">&times;</div>
+<div class="lock"><img class="wbn" src="data:image/png;base64,{wbn}"><div class="x">&times;</div>
 <div class="hotel"><div class="n">DO A LAND V</div><div class="s">HOTEL</div></div></div>
 <div class="rule"></div>
 <div class="photo"></div>
