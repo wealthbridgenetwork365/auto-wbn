@@ -994,6 +994,25 @@
    "note": "Single image post (create_image_post). Original WBN logo; hotel name as text wordmark. Posted on user request.",
    "media_id": "17988372443899062",
    "posted_at": "2026-12-12T21:05"
+  },
+  {
+   "slot_et": "2026-12-18T08:27",
+   "id": "63-elijah-smith-signed",
+   "title": "Officially signed: Elijah Smith (@yuddytv)",
+   "pillar": "Brand deals",
+   "series": "ad-hoc",
+   "caption": "Welcome @yuddytv 🌴",
+   "image_urls": [
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/63-elijah-smith-signed/slide-01.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/63-elijah-smith-signed/slide-02.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/63-elijah-smith-signed/slide-03.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/63-elijah-smith-signed/slide-04.jpg",
+    "https://raw.githubusercontent.com/wealthbridgenetwork365/auto-wbn/main/posts/63-elijah-smith-signed/slide-05.jpg"
+   ],
+   "status": "posted",
+   "note": "User-supplied slides. Posted on user request.",
+   "media_id": "18186035590460528",
+   "posted_at": "2026-12-18T08:27"
   }
  ]
 }

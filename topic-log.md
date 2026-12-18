@@ -33,3 +33,4 @@
 | 2026-12-10 | Thu 2026-12-10 21:24 (posted on user request) | Traveling to China | Carousel | 5 things China has to offer, part 1 | 18119141309026573 |
 | 2026-12-11 | Fri 2026-12-11 21:26 (scheduled) | Traveling to China | Carousel | 5 things China has to offer, part 2 | 18194325226407491 |
 | 2026-12-12 | Sat 2026-12-12 21:05 (posted on user request) | Brand deals | Single image | WBN x DO A LAND V Hotel Chongqing: New Hotel Partnership 2027 | 17988372443899062 |
+| 2026-12-18 | Fri 2026-12-18 08:27 (posted on user request) | Brand deals | Carousel | Officially signed: Elijah Smith (@yuddytv) | 18186035590460528 |
